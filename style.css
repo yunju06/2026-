@@ -270,3 +270,6 @@ tr.subrow td { background: #fcfcfe; }
 @keyframes gshue { 100% { filter: hue-rotate(360deg); } }
 .gs-white { position: absolute; inset: 0; background: #fff; opacity: 0; animation: gswhite .32s steps(1) .5s infinite; }
 @keyframes gswhite { 0% { opacity: .55; } 25% { opacity: 0; } 50% { opacity: .35; } 62% { opacity: 0; } 100% { opacity: 0; } }
+
+@media (max-width: 600px) { .top { flex-wrap: wrap; row-gap: 8px; } .top .brand { flex-basis: 100%; white-space: nowrap; font-size: 18px; } }
+.top .brand { white-space: nowrap; }

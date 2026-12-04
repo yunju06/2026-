@@ -27,7 +27,7 @@
     minM = +first.slice(5, 7) - 1; maxM = +last.slice(5, 7) - 1;
     curM = clamp(today.getFullYear() === 2026 ? today.getMonth() : minM, minM, maxM);
     document.documentElement.style.setProperty("--navy", T[ME].color);
-    document.title = T[ME].name + " 2026 일정·기록";
+    document.title = "야구보자";
     $("teamSel").value = ME;
   }
 
