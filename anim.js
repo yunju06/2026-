@@ -140,7 +140,7 @@
           </svg>
           <div class="play-info">
             <div class="pi-top"><b>${info.inning ? info.inning + "회" : "결승타"}</b> <span>${runnersText}</span></div>
-            <div class="pi-cnt">${cnt("B", 3, info.kind === "bb" ? 3 : 0, "b")}${cnt("S", 2, 0, "s")}${cnt("O", 2, info.outs, "o")}</div>
+            <div class="pi-cnt">${cnt("O", 2, info.outs, "o")}</div>
           </div>
           <button type="button" class="play-hide">숨기기 ✕</button>
           <div class="play-msg" hidden></div>
@@ -148,7 +148,6 @@
             <div class="pp-team"><span class="pp-dot" style="background:${bat.color}"></span>${bat.name}</div>
             <div class="pp-name">${info.name}</div>
             <div class="pp-avg">시즌 타율 <b>${avg}</b></div>
-            <div class="pp-sub">${info.inning ? info.inning + "회 " : ""}${info.outs === 0 ? "무사" : info.outs + "사"} ${runnersText}<br>${info.detail}</div>
           </div>
         </div>
       </div>`;
@@ -470,7 +469,7 @@
     async function finish(id, n, label) {
       if (info.kind === "hr" && info.runners.length === 3) celebrate(id);
       const win = n > 0 ? `+${n}점` : "결승타";
-      say(`<b>${info.name}</b> · ${label}<br><span class="pm-big">${n > 0 ? "🎉 " + win : "🏁 결승타"}</span>`);
+      say(`<b>${info.name}</b><br>${label}<br><span class="pm-big">${n > 0 ? "🎉 " + win : "🏁 결승타"}</span>`);
       await sleep(100);
       finished = true;
     }
@@ -486,7 +485,7 @@
       try { await play(id); } catch (e) { if (e !== CANCEL) throw e; }
       playing = false;
       if (finished) {
-        const h = document.createElement("div"); h.className = "pm-hint"; h.textContent = "↻ 다시 보려면 화면을 누르세요"; msg.appendChild(h);
+        const h = document.createElement("div"); h.className = "pm-hint"; h.textContent = "↻ 눌러서 다시"; msg.appendChild(h);
       }
     }
     stage.querySelector(".play-hide").addEventListener("click", (e) => { e.stopPropagation(); reset(); });
