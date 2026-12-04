@@ -367,7 +367,18 @@
     const gm = h.match(/^#\/game\/(.+)$/);
     const am = h.match(/^#\/attend(?:\/(.+))?$/);
     const g = gm && GAMES.find((x) => x.id === decodeURIComponent(gm[1]));
-    const view = g ? "game" : am ? "attend" : "calendar"; // 기본(첫 화면)은 달력
+    const isHome = h === "#/" || h === "#" || h === "";
+    const view = g ? "game" : am ? "attend" : isHome ? "home" : "calendar"; // 첫 화면은 팀 선택
+    document.body.classList.toggle("is-home", view === "home");
+    $("homeView").hidden = view !== "home";
+    if (view === "home") {
+      $("calendarView").hidden = true; $("gameView").hidden = true; $("attendView").hidden = true;
+      document.documentElement.style.setProperty("--navy", "#14182b");
+      document.title = "야구보자";
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.documentElement.style.setProperty("--navy", T[ME].color);
     $("calendarView").hidden = view !== "calendar";
     $("gameView").hidden = view !== "game";
     $("attendView").hidden = view !== "attend";
@@ -395,9 +406,17 @@
   $("teamSel").innerHTML = Object.keys(T).map((k) => `<option value="${k}">${T[k].name}</option>`).join("");
   $("teamSel").onchange = (e) => {
     setTeam(e.target.value);
-    if (location.hash === "#/" || location.hash === "") route(); else location.hash = "#/";
+    if (location.hash === "#/calendar") route(); else location.hash = "#/calendar";
   };
+  $("teamGrid").innerHTML = Object.keys(T).map((k) => `<button type="button" class="team-card" data-team="${k}" style="--tc:${T[k].color}">${emblem(k, 64)}<b>${T[k].name}</b></button>`).join("");
+  $("teamGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".team-card");
+    if (!b) return;
+    setTeam(b.dataset.team);
+    location.hash = "#/calendar";
+  });
   setTeam(ME);
   window.addEventListener("hashchange", route);
+  history.replaceState(null, "", location.pathname + location.search + "#/"); // 어떤 링크로 열어도 첫 화면(팀 선택)부터
   route();
 })();

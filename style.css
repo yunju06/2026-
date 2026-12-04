@@ -273,3 +273,16 @@ tr.subrow td { background: #fcfcfe; }
 
 @media (max-width: 600px) { .top { flex-wrap: wrap; row-gap: 8px; } .top .brand { flex-basis: 100%; white-space: nowrap; font-size: 18px; } }
 .top .brand { white-space: nowrap; }
+
+/* ===== 첫 화면: 팀 선택 ===== */
+.is-home .top { display: none; }
+#homeView { max-width: 760px; margin: 0 auto; padding: 36px 16px 40px; text-align: center; }
+.home-hero { margin-bottom: 26px; }
+.home-ball { font-size: 54px; line-height: 1; }
+#homeView h1 { margin: 6px 0 4px; font-size: 38px; letter-spacing: -1px; color: #14182b; }
+#homeView p { margin: 0; color: #666; font-size: 15px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 560px) { .team-grid { grid-template-columns: repeat(5, 1fr); } }
+.team-card { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; border: 1px solid #e3e6ef; border-bottom: 4px solid var(--tc); border-radius: 14px; padding: 18px 8px 14px; cursor: pointer; font: inherit; color: #14182b; transition: transform .12s, box-shadow .12s; }
+.team-card b { font-size: 14px; }
+.team-card:hover, .team-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.15); outline: none; }
