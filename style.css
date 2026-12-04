@@ -291,7 +291,7 @@ tr.subrow td { background: #fcfcfe; }
 .bat-tbl th:nth-child(-n+3), .bat-tbl tbody tr:not(.sum) td:nth-child(-n+3) { position: sticky; z-index: 2; background: #fff; }
 .bat-tbl th:nth-child(-n+3) { background: #f6f7fa; z-index: 3; }
 .bat-tbl tr.subrow td:nth-child(-n+3) { background: #fcfcfe; }
-.bat-tbl th:nth-child(1), .bat-tbl tbody tr:not(.sum) td:nth-child(1) { left: 0; min-width: 44px; width: 44px; }
-.bat-tbl th:nth-child(2), .bat-tbl tbody tr:not(.sum) td:nth-child(2) { left: 44px; min-width: 66px; width: 66px; }
-.bat-tbl th:nth-child(3), .bat-tbl tbody tr:not(.sum) td:nth-child(3) { left: 110px; min-width: 76px; box-shadow: 2px 0 0 #e3e6ef; }
-.bat-tbl tr.sum td:first-child { position: sticky; left: 0; z-index: 2; min-width: 186px; background: #fafbfd; box-shadow: 2px 0 0 #e3e6ef; }
+.bat-tbl th:nth-child(1), .bat-tbl tbody tr:not(.sum) td:nth-child(1) { left: 0; min-width: 44px; width: 44px; max-width: 44px; }
+.bat-tbl th:nth-child(2), .bat-tbl tbody tr:not(.sum) td:nth-child(2) { left: 44px; min-width: 66px; width: 66px; max-width: 66px; }
+.bat-tbl th:nth-child(3), .bat-tbl tbody tr:not(.sum) td:nth-child(3) { left: 110px; min-width: 88px; width: 88px; max-width: 88px; overflow: hidden; text-overflow: ellipsis; box-shadow: 2px 0 0 #e3e6ef; }
+.bat-tbl tr.sum td:first-child { position: sticky; left: 0; z-index: 2; min-width: 198px; background: #fafbfd; box-shadow: 2px 0 0 #e3e6ef; }

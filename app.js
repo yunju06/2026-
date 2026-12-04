@@ -226,7 +226,8 @@
     const rec = box.querySelector(".records");
     const showSide = (side) => {
       box.querySelectorAll(".team-switch button").forEach((b) => b.classList.toggle("active", b.dataset.side === side));
-      const bs = g.batters[side], ps = g.pitchers[side];
+      // 대타 등으로 타순에 들어갔지만 타석에 서지 않은 투수 행은 표시하지 않음
+      const bs = g.batters[side].filter((b) => !(b.pos === "투" && !b.ab && !b.bb && !b.r && !b.h && !b.rbi)), ps = g.pitchers[side];
       const seen = new Set();
       const isSub = bs.map((b) => (seen.has(b.order) ? true : (seen.add(b.order), false))); // 같은 타순의 두 번째부터 교체 출전
       const sum = (k) => bs.reduce((a, b) => a + b[k], 0);
