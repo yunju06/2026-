@@ -28,7 +28,6 @@
     curM = clamp(today.getFullYear() === 2026 ? today.getMonth() : minM, minM, maxM);
     document.documentElement.style.setProperty("--navy", T[ME].color);
     document.title = "야구보자";
-    $("teamSel").value = ME;
   }
 
   // 경기 상세 기록 지연 로딩: data/game/<id>.js 를 그 경기를 열 때만 불러옴
@@ -402,21 +401,18 @@
       renderAttend(id && isAtt(id) ? id : null);
     }
   }
-  // 팀 선택 (전 구단)
-  $("teamSel").innerHTML = Object.keys(T).map((k) => `<option value="${k}">${T[k].name}</option>`).join("");
-  $("teamSel").onchange = (e) => {
-    setTeam(e.target.value);
-    if (location.hash === "#/calendar") route(); else location.hash = "#/calendar";
-  };
+  // 팀 선택 (첫 화면의 카드)
   $("teamGrid").innerHTML = Object.keys(T).map((k) => `<button type="button" class="team-card" data-team="${k}" style="--tc:${T[k].color}">${emblem(k, 64)}<b>${T[k].name}</b></button>`).join("");
   $("teamGrid").addEventListener("click", (e) => {
     const b = e.target.closest(".team-card");
     if (!b) return;
     setTeam(b.dataset.team);
+    sessionStorage.setItem("picked", "1"); // 팀을 고른 뒤에는 새로고침해도 첫 화면으로 돌아가지 않음
     location.hash = "#/calendar";
   });
   setTeam(ME);
   window.addEventListener("hashchange", route);
-  history.replaceState(null, "", location.pathname + location.search + "#/"); // 어떤 링크로 열어도 첫 화면(팀 선택)부터
+  // 새로 열었을 때(아직 팀을 안 골랐을 때)는 어떤 링크든 첫 화면부터. 고른 뒤 새로고침은 그 자리 유지
+  if (!sessionStorage.getItem("picked")) history.replaceState(null, "", location.pathname + location.search + "#/");
   route();
 })();
