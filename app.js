@@ -240,7 +240,7 @@
       const innTd = (b) => Array.from({ length: NI }, (_, i) => `<td class="ir">${b.inn[i] || ""}</td>`).join("");
       const notes = (g.notes || []).map((n) => `<tr><th>${n.how}</th><td class="nm" style="white-space:normal">${n.result}</td></tr>`).join("");
       rec.innerHTML = `
-        <div class="card"><h3>타자 기록</h3><div class="tbl-wrap"><table>
+        <div class="card"><h3>타자 기록</h3><div class="tbl-wrap"><table class="bat-tbl">
           <thead><tr><th>타순</th><th>포지션</th><th class="nm">선수</th><th>타수</th><th>득점</th><th>안타</th><th>타점</th><th>볼넷</th><th>삼진</th><th>홈런</th><th>도루</th><th>시즌 타율</th>${innTh}</tr></thead>
           <tbody>${bs.map((b, i) => `<tr class="${isSub[i] ? "subrow" : ""}"><td class="ord">${isSub[i] ? '<span class="up" title="교체 출전">↑</span>' : b.order}</td><td>${posCells(b.pos)}</td><td class="nm">${b.name}</td><td>${b.ab}</td><td>${b.r}</td><td>${b.h}</td><td>${b.rbi}</td><td>${b.bb}</td><td>${b.so}</td><td>${b.hr}</td><td>${b.sb}</td><td>${avg(b)}</td>${innTd(b)}</tr>`).join("")}
           <tr class="sum"><td colspan="3">합계</td><td>${sum("ab")}</td><td>${sum("r")}</td><td>${sum("h")}</td><td>${sum("rbi")}</td><td>${sum("bb")}</td><td>${sum("so")}</td><td>${sum("hr")}</td><td>${sum("sb")}</td><td></td><td colspan="${NI}"></td></tr>

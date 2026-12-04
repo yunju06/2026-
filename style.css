@@ -286,3 +286,12 @@ tr.subrow td { background: #fcfcfe; }
 .team-card { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; border: 1px solid #e3e6ef; border-bottom: 4px solid var(--tc); border-radius: 14px; padding: 18px 8px 14px; cursor: pointer; font: inherit; color: #14182b; transition: transform .12s, box-shadow .12s; }
 .team-card b { font-size: 14px; }
 .team-card:hover, .team-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.15); outline: none; }
+
+/* 타자 기록: 타순·포지션·선수 열은 고정, 타수부터 오른쪽만 가로 스크롤 */
+.bat-tbl th:nth-child(-n+3), .bat-tbl tbody tr:not(.sum) td:nth-child(-n+3) { position: sticky; z-index: 2; background: #fff; }
+.bat-tbl th:nth-child(-n+3) { background: #f6f7fa; z-index: 3; }
+.bat-tbl tr.subrow td:nth-child(-n+3) { background: #fcfcfe; }
+.bat-tbl th:nth-child(1), .bat-tbl tbody tr:not(.sum) td:nth-child(1) { left: 0; min-width: 44px; width: 44px; }
+.bat-tbl th:nth-child(2), .bat-tbl tbody tr:not(.sum) td:nth-child(2) { left: 44px; min-width: 66px; width: 66px; }
+.bat-tbl th:nth-child(3), .bat-tbl tbody tr:not(.sum) td:nth-child(3) { left: 110px; min-width: 76px; box-shadow: 2px 0 0 #e3e6ef; }
+.bat-tbl tr.sum td:first-child { position: sticky; left: 0; z-index: 2; min-width: 186px; background: #fafbfd; box-shadow: 2px 0 0 #e3e6ef; }
